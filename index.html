@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1ff">
+  <title>Card Clash | Memory Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Card Clash home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>card<span class="brand-accent">clash</span></span>
+      </a>
+      <span class="header-note">A little game for your brain</span>
+    </header>
+
+    <section class="game-panel" aria-labelledby="game-title">
+      <div class="intro">
+        <span class="eyebrow">THE MEMORY CHALLENGE</span>
+        <h1 id="game-title">Find the matching pairs<span class="title-sparkle"> ✨</span></h1>
+        <p>Flip two cards at a time. Remember what you see and match all six pairs!</p>
+      </div>
+
+      <div class="stats" aria-label="Game statistics">
+        <div class="stat-card">
+          <span class="stat-icon attempts-icon" aria-hidden="true">↻</span>
+          <span class="stat-label">TRIES</span>
+          <strong id="attempts-count" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon matches-icon" aria-hidden="true">✦</span>
+          <span class="stat-label">MATCHES</span>
+          <strong id="matches-count" class="stat-value">0 / 6</strong>
+        </div>
+      </div>
+
+      <div id="game-board" class="game-board" aria-label="Memory cards"></div>
+
+      <div class="game-footer">
+        <p class="tip"><span aria-hidden="true">💡</span> Take your time. Remember each card!</p>
+        <button id="restart-btn" class="restart-btn" type="button"><span aria-hidden="true">⟳</span> Restart game</button>
+      </div>
+
+      <div id="victory-message" class="victory-message hidden" role="status" aria-live="polite">
+        <span class="victory-icon" aria-hidden="true">🏆</span>
+        <div>
+          <h2>You're a match master!</h2>
+          <p id="victory-details">You matched all pairs!</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">CARD CLASH <span>•</span> PLAY, REMEMBER, MATCH</footer>
+  </main>
+</body>
+</html>

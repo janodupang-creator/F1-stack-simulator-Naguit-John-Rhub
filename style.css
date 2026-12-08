@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light;
+  --ink: #29243b;
+  --muted: #827d92;
+  --purple: #8064d8;
+  --purple-dark: #684bc2;
+  --lavender: #eee8ff;
+  --line: #eeeaf5;
+  --surface: #ffffff;
+  --shadow: 0 22px 70px rgba(69, 51, 115, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 20px 22px;
+  color: var(--ink);
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(218, 204, 255, .65), transparent 27rem),
+    radial-gradient(circle at 88% 82%, rgba(255, 221, 235, .65), transparent 25rem),
+    #f8f6fc;
+}
+
+button { font: inherit; }
+.page-shell { width: min(100%, 650px); margin: 0 auto; }
+.site-header { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 25px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-size: 1.25rem; font-weight: 900; letter-spacing: -.7px; }
+.brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; color: white; background: linear-gradient(145deg, #a58bed, #7559ce); box-shadow: 0 5px 13px #8064d844; }
+.brand-accent { color: var(--purple); }
+.header-note { color: var(--muted); font-size: .82rem; font-weight: 700; }
+
+.game-panel { padding: 38px 42px 30px; border: 1px solid rgba(255,255,255,.9); border-radius: 28px; background: rgba(255,255,255,.94); box-shadow: var(--shadow); }
+.intro { text-align: center; }
+.eyebrow { color: var(--purple); font-size: .68rem; font-weight: 900; letter-spacing: 2px; }
+h1 { margin: 9px 0 7px; font-size: clamp(1.65rem, 5vw, 2.2rem); line-height: 1.15; letter-spacing: -1.2px; }
+.title-sparkle { font-size: .78em; }
+.intro p { max-width: 390px; margin: 0 auto; color: var(--muted); font-size: .94rem; line-height: 1.55; }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 27px 0 21px; }
+.stat-card { display: grid; grid-template-columns: 37px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 10px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 16px; background: #fcfbff; }
+.stat-icon { grid-row: 1 / 3; display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; font-size: 1.2rem; font-weight: 900; }
+.attempts-icon { color: #8166cf; background: #eee9ff; }
+.matches-icon { color: #d58a4d; background: #fff1df; }
+.stat-label { color: #9892a8; font-size: .62rem; font-weight: 900; letter-spacing: 1.2px; }
+.stat-value { color: var(--ink); font-size: 1.15rem; line-height: 1.25; font-weight: 900; }
+
+.game-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; perspective: 900px; }
+.card { position: relative; display: grid; min-width: 0; aspect-ratio: 1 / 1; place-items: center; overflow: hidden; border: 0; border-radius: 17px; color: transparent; background: linear-gradient(145deg, #a58be9, #7960cf); box-shadow: 0 5px 0 #6049ae, 0 8px 14px rgba(93, 69, 158, .13); cursor: pointer; font-size: clamp(1.65rem, 5vw, 2.35rem); font-weight: 900; transition: transform .22s ease, background .22s ease, box-shadow .22s ease, color .18s ease; -webkit-tap-highlight-color: transparent; }
+.card::before { content: "✦"; position: absolute; color: rgba(255,255,255,.82); font-size: 1.55rem; transition: opacity .15s ease, transform .22s ease; }
+.card:hover:not(.revealed):not(.matched) { transform: translateY(-3px); box-shadow: 0 8px 0 #6049ae, 0 12px 18px rgba(93, 69, 158, .16); }
+.card:focus-visible, .restart-btn:focus-visible { outline: 3px solid #b9a7f2; outline-offset: 4px; }
+.card.revealed { color: #5f4b9d; border: 2px solid #e5dcff; background: linear-gradient(145deg, #f6f2ff, #e9e1ff); box-shadow: 0 4px 0 #d5c9f2, 0 7px 13px rgba(93, 69, 158, .09); animation: flip-in .28s ease; }
+.card.revealed::before { opacity: 0; transform: scale(.5); }
+.card.matched { color: #39866d; border: 2px solid #c8eddf; background: linear-gradient(145deg, #e8fff5, #d8f5e9); box-shadow: 0 4px 0 #b9e5d4; cursor: default; animation: match-pop .38s ease; }
+.card.matched::before { opacity: 0; }
+.card:active:not(.matched) { filter: brightness(.97); }
+
+.game-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.tip { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.restart-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 17px; border: 0; border-radius: 12px; color: white; background: linear-gradient(135deg, #9277e5, #7357cb); box-shadow: 0 5px 12px rgba(113, 84, 197, .22); cursor: pointer; font-size: .83rem; font-weight: 900; transition: transform .18s ease, box-shadow .18s ease; }
+.restart-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(113, 84, 197, .27); }
+.restart-btn span { font-size: 1.15rem; line-height: 1; }
+.victory-message { display: flex; align-items: center; gap: 13px; margin-top: 22px; padding: 15px 17px; border: 1px solid #cceedd; border-radius: 15px; background: #effcf5; animation: match-pop .35s ease; }
+.victory-icon { font-size: 1.8rem; }
+.victory-message h2 { margin: 0 0 2px; color: #287657; font-size: 1rem; }
+.victory-message p { margin: 0; color: #57816e; font-size: .82rem; }
+.hidden { display: none !important; }
+.page-footer { margin-top: 22px; color: #aaa4b8; text-align: center; font-size: .62rem; font-weight: 900; letter-spacing: 1.7px; }
+.page-footer span { padding: 0 5px; color: #9a83df; }
+
+@keyframes flip-in { 0% { transform: rotateY(85deg) scale(.96); } 100% { transform: rotateY(0) scale(1); } }
+@keyframes match-pop { 0% { transform: scale(.94); } 65% { transform: scale(1.035); } 100% { transform: scale(1); } }
+
+@media (max-width: 560px) {
+  body { padding: 18px 12px; }
+  .site-header { margin-bottom: 17px; }
+  .header-note { font-size: .7rem; }
+  .game-panel { padding: 29px 18px 22px; border-radius: 23px; }
+  .stats { gap: 9px; margin: 22px 0 17px; }
+  .stat-card { padding: 10px; grid-template-columns: 32px 1fr; column-gap: 8px; }
+  .stat-icon { width: 31px; height: 31px; }
+  .game-board { gap: 9px; }
+  .card { border-radius: 13px; }
+  .game-footer { align-items: stretch; flex-direction: column; }
+  .tip { text-align: center; }
+  .restart-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
